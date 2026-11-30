@@ -35,10 +35,10 @@ export function SiteHeader() {
           <Link
             href="/"
             className="inline-flex shrink-0 items-center rounded-md transition-opacity duration-200 hover:opacity-75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-paper active:opacity-60"
-            aria-label="Nativox home"
+            aria-label="NatiVox home"
           >
             <span className="font-display text-[1.4rem] font-normal tracking-[-0.03em] text-ink">
-              nativox
+              Nati<span className="text-accent">Vox</span>
             </span>
           </Link>
 

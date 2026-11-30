@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { ArrowDown, Languages } from "lucide-react";
 
 const SOURCE_TEXT =
-  "Hello ! welcome to NatiVox. It is a multilingual video subbing system";
+  "Hello ! welcome to NatiVox. It is a multilingual video dubbing system";
 
 interface LanguageOption {
   id: string;
@@ -19,28 +19,28 @@ const LANGUAGES: LanguageOption[] = [
     label: "Hindi",
     nativeLabel: "हिन्दी",
     translation:
-      "नमस्ते ! NatiVox में आपका स्वागत है। यह एक बहुभाषी वीडियो सबिंग सिस्टम है",
+      "नमस्ते ! NatiVox में आपका स्वागत है। यह एक बहुभाषी video dubbing system है",
   },
   {
     id: "bn",
     label: "Bengali",
     nativeLabel: "বাংলা",
     translation:
-      "হ্যালো ! NatiVox-এ স্বাগতম। এটি একটি বহুভাষিক ভিডিও সাবিং সিস্টেম",
+      "হ্যালো ! NatiVox-এ স্বাগতম। এটি একটি বহুভাষিক video dubbing system",
   },
   {
     id: "ta",
     label: "Tamil",
     nativeLabel: "தமிழ்",
     translation:
-      "வணக்கம் ! NatiVox-க்கு வரவேற்கிறோம். இது ஒரு பன்மொழி வீடியோ சப்பிங் அமைப்பாகும்",
+      "வணக்கம் ! NatiVox-க்கு வரவேற்கிறோம். இது ஒரு பன்மொழி video dubbing system",
   },
   {
     id: "es",
     label: "Spanish",
     nativeLabel: "Español",
     translation:
-      "¡Hola! Bienvenido a NatiVox. Es un sistema multilingüe de doblaje y subtítulos de video",
+      "¡Hola! Bienvenido a NatiVox. Es un sistema de doblaje de vídeos multilingüe.",
   },
 ];
 
@@ -149,11 +149,10 @@ export function TranslationDemo({ eyebrow }: { eyebrow: string }) {
                 type="button"
                 onClick={() => handleLanguageSelect(lang.id)}
                 aria-pressed={isSelected}
-                className={`rounded-full px-2 py-0.5 font-sub text-[11px] font-semibold transition-colors duration-150 ${
-                  isSelected
+                className={`rounded-full px-2 py-0.5 font-sub text-[11px] font-semibold transition-colors duration-150 ${isSelected
                     ? "bg-accent text-paper shadow-sm"
                     : "bg-navy/[0.05] text-navy/70 hover:bg-navy/[0.1] hover:text-ink"
-                }`}
+                  }`}
               >
                 {lang.label}
               </button>
@@ -204,11 +203,10 @@ export function TranslationDemo({ eyebrow }: { eyebrow: string }) {
               {activeLang.label} · Output
             </span>
             <span
-              className={`h-1.5 w-1.5 rounded-full ${
-                phase === "translating"
+              className={`h-1.5 w-1.5 rounded-full ${phase === "translating"
                   ? "animate-ping bg-accent"
                   : "bg-accent/70"
-              }`}
+                }`}
             />
           </div>
           <p className="min-h-[2.6em] text-xs font-medium leading-relaxed text-ink sm:text-[13px]">
