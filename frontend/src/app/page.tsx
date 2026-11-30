@@ -152,6 +152,15 @@ export default function Home() {
               </ol>
             </div>
           </div>
+
+          <div
+            aria-hidden="true"
+            className="pointer-events-none select-none overflow-hidden px-3 pb-2 pt-12 text-center sm:px-6 sm:pt-16"
+          >
+            <p className="font-display text-[clamp(4.5rem,18vw,13.5rem)] leading-[0.82] tracking-[-0.05em] text-transparent bg-gradient-to-b from-navy/[0.14] via-accent/[0.16] to-transparent bg-clip-text">
+              NatiVox
+            </p>
+          </div>
         </section>
       </main>
       <SiteFooter />
