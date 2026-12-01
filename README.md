@@ -32,11 +32,12 @@
 
 **Nativox** is an enterprise-grade AI-powered audiovisual dubbing and synchronization suite designed for high-fidelity cross-lingual video translation. It translates spoken English talking-head videos into natural, culturally fluent Indic speech (**Hindi `hi`** and **Bengali `bn`**) with strict 1:1 timeline duration constraints, background music and acoustic atmosphere preservation, vocal timbre transfer, and high-definition sub-nasal lip synchronization.
 
-The suite is engineered as four complementary, decoupled pillars:
-1. **`Dubbing_Babin/` (Streamlined Direct Dubbing Studio & Engine)**: Single-command, end-to-end automated dubbing pipeline containing strictly the essential production stages (`[01 Demux -> 02a Whisper -> 02b Demucs Profiling -> Direct Translation -> 06 XTTS v2 Cloned Voice -> 07 Remux]`) with a modern dark-mode SaaS web UI.
-2. **`Dubbing/` (Microservices Orchestration Suite)**: Modular multi-port research pipeline (Stages 00–08) coordinating audio demuxing, faster-whisper transcription, keyword extraction, grammatical SOV reformation, neural TTS synthesis, and lossless remuxing.
-3. **`LipSync_Babin/` (Autonomous Free Dubbing & Neural Lip-Sync Pipeline)**: Zero-API autonomous pipeline featuring Meta HTDemucs vocal stem separation, syllable-budgeted translation, pitch & formant voice cloning (Praat PSOLA / OpenVoice V2), Wav2Lip lip-sync generation, and GFPGAN v1.4 facial micro-texture restoration.
-4. **`Lipsync/` (Computer-Vision Quantitative Evaluation Engine)**: Objective, non-intrusive evaluation suite extracting 468 3D MediaPipe facial mesh landmarks, computing Normalized Mouth Aspect Ratio (MAR) curves, and applying Dynamic Time Warping (DTW) to quantify audiovisual temporal synchrony against native ground truth.
+The suite is organized around its active and research modules:
+1. **`Full_Pipeline_Babin/` (Flagship Standalone 7-Stage AI Movie Dubbing & Lip-Sync Studio)**: Single-command, 100% standalone studio (`python app.py` / `python pipeline.py`) with Demucs `htdemucs` stem separation, Faster-Whisper ASR + duration-aware Hindi/Bengali translation, XTTS v2 + OpenVoice V2 + Praat PSOLA voice synthesis, shot-safe streaming Wav2Lip + sub-nasal `SelectiveCompositor` + GFPGAN v1.4, and 4-axis QA evaluation.
+2. **`Dubbing_Babin/` (Streamlined Direct Dubbing Studio & Engine)**: Single-command, end-to-end automated dubbing pipeline containing strictly the essential production stages (`[01 Demux -> 02a Whisper -> 02b Demucs Profiling -> Direct Translation -> 06 XTTS v2 Cloned Voice -> 07 Remux]`) with a modern dark-mode SaaS web UI.
+3. **`Dubbing/` (Microservices Orchestration Suite)**: Modular multi-port research pipeline (Stages 00–08) coordinating audio demuxing, faster-whisper transcription, keyword extraction, grammatical SOV reformation, neural TTS synthesis, and lossless remuxing.
+4. **`LipSync_Babin/` (Autonomous Free Dubbing & Neural Lip-Sync Pipeline)**: Zero-API autonomous pipeline featuring Meta HTDemucs vocal stem separation, syllable-budgeted translation, pitch & formant voice cloning (Praat PSOLA / OpenVoice V2), Wav2Lip lip-sync generation, and GFPGAN v1.4 facial micro-texture restoration.
+5. **`Dub_with_LipSync/` & `frontend/`**: Combined dubbing + lip-sync integration module and standalone frontend UI assets.
 
 ---
 
@@ -44,6 +45,16 @@ The suite is engineered as four complementary, decoupled pillars:
 
 ```text
 Nativox/
+├── Full_Pipeline_Babin/              # Flagship Standalone 7-Stage Dubbing & Lip-Sync Studio
+│   ├── core/                         # media_io, audio_separator, transcriber_translator, voice_profiler/synthesizer, audio_timeline, lipsync_engine, qa_evaluator
+│   ├── templates/                    # Studio Web UI (index.html)
+│   ├── tests/                        # Pytest verification suite (test_smoke.py)
+│   ├── app.py                        # FastAPI Studio Server (Port 8000)
+│   ├── pipeline.py                   # 7-Stage CLI Orchestrator
+│   ├── ARCHITECTURE.md               # System Architecture & Technical Glossary
+│   ├── INSTRUCTIONS.md               # File-by-File Working Principles
+│   └── README.md                     # Setup & Usage Guide
+│
 ├── Dubbing_Babin/                    # Streamlined Direct Dubbing Studio (Essential Stages Only)
 │   ├── web/                          # Modern SaaS Studio Web Interface
 │   ├── pipeline.py                   # Master Single-Command End-to-End Pipeline
@@ -83,14 +94,13 @@ Nativox/
 │   ├── MATHEMATICAL_FOUNDATIONS.md   # Mathematical & Algorithmic Formulations
 │   └── REPORT.md                     # Empirical Benchmark & Validation Report
 │
-├── Lipsync/                          # Quantitative Audiovisual Lip-Sync Evaluation Suite
-│   ├── backend/                      # FastAPI Service, MediaPipe 3D Landmark & DTW Engine (Port 8001/8010)
-│   ├── frontend/                     # Modern Web UI for Visual Alignment & Plot Inspection
-│   ├── output/                       # Output Evaluation Graphs, Metrics & Side-by-Side MP4s
-│   ├── videos/                       # Input & Ground Truth Video Cache
-│   └── README.md                     # Evaluation Framework Documentation
+├── Dub_with_LipSync/                 # Combined Dubbing + Lip-Sync Integration Module
+│   └── README.md                     # Module Documentation
 │
-├── tests/                            # Controlled Benchmark & Calibration Test Videos (test1–test17.mp4)
+├── frontend/                         # Standalone Web UI Assets
+├── tests/                            # Controlled Benchmark & Calibration Test Videos (test1–test26+)
+├── LICENSE                           # MIT License
+├── SECURITY.md                       # Security Policy & Vulnerability Reporting
 └── README.md                         # Main Suite Documentation (This File)
 ```
 
@@ -297,6 +307,7 @@ Every pipeline in this repository has been comprehensively tested and verified e
 
 ---
 
-## 📄 License
+## 📄 License & Security
 
-This project is distributed under the **MIT License**. See [`Dubbing/LICENSE.md`](Dubbing/LICENSE.md) for full licensing terms and conditions.
+- **License**: Distributed under the **MIT License** — see [`LICENSE`](LICENSE).
+- **Security Policy**: For vulnerability reporting and privacy practices, see [`SECURITY.md`](SECURITY.md).

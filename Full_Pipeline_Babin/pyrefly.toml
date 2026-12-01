@@ -1,0 +1,4 @@
+preset = "basic"
+python-interpreter-path = ".venv/Scripts/python.exe"
+search-path = [".", "models/wav2lip", "models/openvoice/OpenVoice"]
+project-excludes = ["work/**", "outputs/**", "models/**", "gfpgan/**", ".venv/**"]

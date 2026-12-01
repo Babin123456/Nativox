@@ -1,0 +1,40 @@
+# Python & Virtual Environments
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.env
+
+# Runtime jobs, scratch chunks, and dubbed outputs
+work/
+outputs/
+jobs/
+temp/
+*.tmp
+
+# Downloaded model repos and checkpoints (installed via python setup_models.py)
+models/
+gfpgan/
+
+# Media / binary outputs
+*.wav
+*.mp3
+*.mp4
+*.mkv
+*.avi
+*.mov
+*.webm
+*.pt
+*.pth
+*.ckpt
+*.png
+!tests/fixtures/*
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

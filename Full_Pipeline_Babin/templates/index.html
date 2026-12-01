@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nativox — Full_Pipeline_Babin Movie Dubbing & Lip-Sync Studio</title>
+  <style>
+    :root {
+      --bg: #090d16;
+      --surface: #121926;
+      --surface-alt: #1a2334;
+      --border: #28354a;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --accent: #a855f7;
+      --success: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at top right, rgba(56,189,248,0.08), transparent 45%),
+                  radial-gradient(circle at bottom left, rgba(168,85,247,0.08), transparent 45%),
+                  var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      min-height: 100vh;
+      padding: 28px 18px 60px;
+      line-height: 1.5;
+    }
+    .container { max-width: 1120px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 26px; }
+    .pill-row { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      background: rgba(56,189,248,0.12); color: var(--primary);
+      border: 1px solid rgba(56,189,248,0.3);
+    }
+    .badge.ok { background: rgba(34,197,94,0.12); color: var(--success); border-color: rgba(34,197,94,0.3); }
+    .badge.warn { background: rgba(245,158,11,0.12); color: var(--warn); border-color: rgba(245,158,11,0.3); }
+    h1 {
+      font-size: 32px; font-weight: 800; letter-spacing: -0.6px; margin-bottom: 8px;
+      background: linear-gradient(135deg, #fff 35%, var(--primary) 75%, var(--accent));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .subtitle { color: var(--muted); font-size: 14.5px; max-width: 780px; margin: 0 auto; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 22px; margin-bottom: 20px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.28);
+    }
+    .card-title { font-size: 16px; font-weight: 700; margin-bottom: 14px; color: #fff; }
+    .dropzone {
+      border: 2px dashed var(--border); border-radius: 12px; padding: 34px 20px;
+      text-align: center; cursor: pointer; background: var(--surface-alt);
+      transition: all 0.2s ease;
+    }
+    .dropzone:hover, .dropzone.drag { border-color: var(--primary); background: rgba(56,189,248,0.06); }
+    .dropzone input { display: none; }
+    .file-meta {
+      margin-top: 12px; display: none; justify-content: space-between; align-items: center;
+      background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+      padding: 10px 14px; font-size: 13px; color: var(--primary);
+    }
+    .file-meta.show { display: flex; }
+    .controls-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px; margin-top: 18px;
+    }
+    .field label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.4px; }
+    select {
+      width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 10px 12px; font-size: 13.5px; outline: none;
+    }
+    select:focus { border-color: var(--primary); }
+    .toggle-row { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
+    .chk { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--text); cursor: pointer; }
+    .chk input { accent-color: var(--primary); width: 16px; height: 16px; }
+    .btn-primary {
+      width: 100%; margin-top: 20px; padding: 14px; border: none; border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), #6366f1); color: #fff;
+      font-size: 15px; font-weight: 700; cursor: pointer; transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn-primary:hover:not(:disabled) { transform: translateY(-1px); }
+    .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+    .stepper {
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin-bottom: 16px;
+    }
+    @media (max-width: 780px) { .stepper { grid-template-columns: repeat(2, 1fr); } }
+    .step-box {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+      padding: 8px 10px; font-size: 11.5px; color: var(--muted); text-align: center;
+    }
+    .step-box.active { border-color: var(--primary); color: var(--primary); background: rgba(56,189,248,0.08); font-weight: 700; }
+    .step-box.done { border-color: var(--success); color: var(--success); background: rgba(34,197,94,0.08); }
+    .progress-wrap { width: 100%; height: 10px; background: var(--bg); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+    .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), var(--success)); transition: width 0.35s ease; }
+    .status-line { display: flex; justify-content: space-between; font-size: 13px; margin: 10px 0 12px; color: var(--muted); font-family: monospace; }
+    .log-box {
+      background: #06090f; border: 1px solid var(--border); border-radius: 8px;
+      padding: 12px; height: 190px; overflow-y: auto; font-family: 'Consolas', monospace;
+      font-size: 12px; color: #cbd5e1; white-space: pre-wrap;
+    }
+    .qa-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .qa-tile { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 14px; text-align: center; }
+    .qa-lbl { font-size: 11.5px; color: var(--muted); text-transform: uppercase; margin-bottom: 6px; }
+    .qa-val { font-size: 24px; font-weight: 800; color: var(--primary); font-family: monospace; }
+    .video-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    @media (max-width: 780px) { .video-grid { grid-template-columns: 1fr; } }
+    video { width: 100%; max-height: 360px; border-radius: 10px; background: #000; border: 1px solid var(--border); }
+    .btn-download {
+      display: inline-block; margin-top: 14px; padding: 11px 22px; border-radius: 8px;
+      background: var(--success); color: #052010; text-decoration: none; font-weight: 700; font-size: 14px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--muted); font-size: 11.5px; text-transform: uppercase; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="pill-row">
+        <span class="badge">Full_Pipeline_Babin · Standalone Movie Dub Studio</span>
+        <span id="healthBadge" class="badge">Checking runtime...</span>
+      </div>
+      <h1>English → Hindi / Bengali Dubbing & Lip-Sync</h1>
+      <p class="subtitle">
+        Designed for 5-second to 5-minute movie clips: isolates dialogue &amp; untouched BGM via Demucs, aligns translated speech to exact speaker turns, preserves voice identity &amp; prosody, renders shot-safe Wav2Lip + mouth-ROI GFPGAN, and scores A/V synchronization.
+      </p>
+    </header>
+
+    <div class="card">
+      <div class="card-title">1. Upload Video &amp; Configure Pipeline</div>
+      <div id="dropzone" class="dropzone">
+        <input type="file" id="fileInput" accept=".mp4,.mov,.mkv,.avi,.webm,.m4v" />
+        <div style="font-size:15px;font-weight:700;margin-bottom:4px;">Drop your 5s – 5 min English video here or click to browse</div>
+        <div style="font-size:12.5px;color:var(--muted);">Supports MP4, MOV, MKV, AVI, WEBM (up to 1.5 GB)</div>
+      </div>
+      <div id="fileMeta" class="file-meta">
+        <span id="fileName"></span>
+        <button id="clearFileBtn" type="button" style="background:none;border:none;color:var(--danger);cursor:pointer;font-weight:700;">Remove</button>
+      </div>
+
+      <div class="controls-grid">
+        <div class="field">
+          <label for="sourceLang">Source Video Language</label>
+          <select id="sourceLang">
+            <option value="en" selected>English (Recommended)</option>
+            <option value="auto">Auto-Detect (with English Fallback)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="targetLang">Target Language</label>
+          <select id="targetLang">
+            <option value="hi" selected>Hindi (हिन्दी)</option>
+            <option value="bn">Bengali (বাংলা)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="dubbingStyle">Dubbing Style</label>
+          <select id="dubbingStyle">
+            <option value="natural" selected>Natural Movie Style (Hinglish / Banglish)</option>
+            <option value="formal">Formal Literary Translation</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="voiceMode">Voice Synthesis Engine</label>
+          <select id="voiceMode">
+            <option value="auto" selected>Auto Hybrid (XTTS Hindi / OpenVoice V2 Bengali)</option>
+            <option value="xtts">XTTS v2 Multi-Clip Cloner (Highest Hindi Fidelity)</option>
+            <option value="openvoice">OpenVoice V2 + Edge-TTS (Fast / Bengali &amp; Hindi)</option>
+            <option value="fast">Fast Edge-TTS + Praat Dynamic Prosody</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="multiSpeaker">Movie Speaker Mode</label>
+          <select id="multiSpeaker">
+            <option value="auto" selected>Auto Multi-Speaker Clustering</option>
+            <option value="single">Single Primary Speaker</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="whisperModel">Whisper ASR Accuracy</label>
+          <select id="whisperModel">
+            <option value="small" selected>Small (Higher Movie Accuracy)</option>
+            <option value="base">Base (Faster on CPU)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="enhanceMode">Mouth Restoration Quality</label>
+          <select id="enhanceMode">
+            <option value="auto" selected>Auto (GFPGAN GPU / Crisp+ CPU)</option>
+            <option value="fast">Crisp+ Skin &amp; Teeth Detail (Fast CPU)</option>
+            <option value="gfpgan">GFPGAN v1.4 Neural HD (Best on GPU / Slow CPU)</option>
+            <option value="off">Off (Raw Wav2Lip Blend)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="toggle-row">
+        <label class="chk"><input type="checkbox" id="lipsyncChk" checked /> Enable Wav2Lip Neural Lip Generation</label>
+        <label class="chk"><input type="checkbox" id="bgmChk" checked /> Preserve Original Background Music &amp; SFX</label>
+      </div>
+
+      <button id="runBtn" class="btn-primary" disabled>Start Full Dubbing &amp; Lip-Sync</button>
+    </div>
+
+    <div id="progressCard" class="card hidden">
+      <div class="card-title">2. Live Pipeline Execution</div>
+      <div class="stepper" id="stepper">
+        <div class="step-box" data-step="1">1. Extract</div>
+        <div class="step-box" data-step="2">2. Demucs</div>
+        <div class="step-box" data-step="3">3. ASR &amp; Translate</div>
+        <div class="step-box" data-step="4">4. Voice Profile</div>
+        <div class="step-box" data-step="5">5. Clone &amp; Mix</div>
+        <div class="step-box" data-step="6">6. Lip-Sync</div>
+        <div class="step-box" data-step="7">7. QA Score</div>
+      </div>
+      <div class="progress-wrap"><div id="progressBar" class="progress-bar"></div></div>
+      <div class="status-line">
+        <span id="statusText">Queued...</span>
+        <span id="timerText">0.0s | 0%</span>
+      </div>
+      <div id="logBox" class="log-box"></div>
+    </div>
+
+    <div id="resultCard" class="card hidden">
+      <div class="card-title">3. Final Dubbed Output &amp; Audiovisual QA Report</div>
+      <div class="qa-grid">
+        <div class="qa-tile"><div class="qa-lbl">Overall QA</div><div id="qaOverall" class="qa-val">--</div></div>
+        <div class="qa-tile"><div class="qa-lbl">Voice Match</div><div id="qaVoice" class="qa-val">--</div></div>
+        <div class="qa-tile"><div class="qa-lbl">A/V Sync</div><div id="qaSync" class="qa-val">--</div></div>
+        <div class="qa-tile"><div class="qa-lbl">Visual Quality</div><div id="qaVis" class="qa-val">--</div></div>
+      </div>
+
+      <div class="video-grid">
+        <div>
+          <div style="font-size:13px;font-weight:700;margin-bottom:8px;color:var(--muted);">ORIGINAL VIDEO</div>
+          <video id="origVideo" controls></video>
+        </div>
+        <div>
+          <div style="font-size:13px;font-weight:700;margin-bottom:8px;color:var(--success);">DUBBED + LIP-SYNCED RESULT</div>
+          <video id="outVideo" controls></video>
+          <a id="downloadLink" class="btn-download" download>Download Final MP4</a>
+        </div>
+      </div>
+
+      <details style="margin-top:20px;">
+        <summary style="cursor:pointer;font-weight:700;font-size:13.5px;color:var(--primary);">View Timestamped Utterances &amp; Speaker Turns</summary>
+        <table>
+          <thead><tr><th>Window</th><th>Speaker</th><th>Effort</th><th>Source Text</th><th>Translated Target</th></tr></thead>
+          <tbody id="uttBody"></tbody>
+        </table>
+      </details>
+    </div>
+  </div>
+
+  <script>
+    const dropzone = document.getElementById('dropzone');
+    const fileInput = document.getElementById('fileInput');
+    const fileMeta = document.getElementById('fileMeta');
+    const fileName = document.getElementById('fileName');
+    const clearFileBtn = document.getElementById('clearFileBtn');
+    const runBtn = document.getElementById('runBtn');
+    const progressCard = document.getElementById('progressCard');
+    const resultCard = document.getElementById('resultCard');
+    const progressBar = document.getElementById('progressBar');
+    const statusText = document.getElementById('statusText');
+    const timerText = document.getElementById('timerText');
+    const logBox = document.getElementById('logBox');
+    let selectedFile = null;
+    let pollTimer = null;
+
+    async function checkHealth() {
+      try {
+        const res = await fetch('/api/health');
+        const d = await res.json();
+        const badge = document.getElementById('healthBadge');
+        const missing = Object.entries(d.models || {}).filter(([, ok]) => !ok).map(([k]) => k);
+        if (d.ffmpeg && missing.length === 0) {
+          badge.className = 'badge ok';
+          badge.textContent = `Ready · Device: ${(d.device || 'cpu').toUpperCase()}`;
+        } else {
+          badge.className = 'badge warn';
+          badge.textContent = `Setup Needed (${missing.length} missing model(s))`;
+        }
+      } catch (_) {}
+    }
+    checkHealth();
+
+    dropzone.addEventListener('click', () => fileInput.click());
+    dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('drag'); });
+    dropzone.addEventListener('dragleave', () => dropzone.classList.remove('drag'));
+    dropzone.addEventListener('drop', (e) => {
+      e.preventDefault(); dropzone.classList.remove('drag');
+      if (e.dataTransfer.files[0]) selectFile(e.dataTransfer.files[0]);
+    });
+    fileInput.addEventListener('change', () => { if (fileInput.files[0]) selectFile(fileInput.files[0]); });
+    clearFileBtn.addEventListener('click', () => {
+      selectedFile = null; fileInput.value = ''; fileMeta.classList.remove('show'); runBtn.disabled = true;
+    });
+
+    function selectFile(f) {
+      selectedFile = f;
+      fileName.textContent = `${f.name} (${(f.size / 1048576).toFixed(2)} MB)`;
+      fileMeta.classList.add('show');
+      runBtn.disabled = false;
+    }
+
+    runBtn.addEventListener('click', async () => {
+      if (!selectedFile) return;
+      runBtn.disabled = true;
+      progressCard.classList.remove('hidden');
+      resultCard.classList.add('hidden');
+      logBox.textContent = 'Uploading video...';
+
+      const fd = new FormData();
+      fd.append('file', selectedFile);
+      fd.append('source_lang', document.getElementById('sourceLang').value);
+      fd.append('target_lang', document.getElementById('targetLang').value);
+      fd.append('dubbing_style', document.getElementById('dubbingStyle').value);
+      fd.append('voice_mode', document.getElementById('voiceMode').value);
+      fd.append('multi_speaker', document.getElementById('multiSpeaker').value);
+      fd.append('whisper_model', document.getElementById('whisperModel').value);
+      const enhMode = document.getElementById('enhanceMode').value;
+      fd.append('lipsync_enabled', document.getElementById('lipsyncChk').checked);
+      fd.append('enhance_face', enhMode !== 'off');
+      fd.append('enhance_mode', enhMode);
+      fd.append('preserve_bgm', document.getElementById('bgmChk').checked);
+
+      try {
+        const res = await fetch('/api/dub', { method: 'POST', body: fd });
+        if (!res.ok) throw new Error((await res.json()).detail || 'Failed to queue job');
+        const { job_id } = await res.json();
+        pollJob(job_id);
+      } catch (err) {
+        statusText.textContent = `Error: ${err.message}`;
+        runBtn.disabled = false;
+      }
+    });
+
+    function pollJob(jobId) {
+      if (pollTimer) clearInterval(pollTimer);
+      pollTimer = setInterval(async () => {
+        try {
+          const res = await fetch(`/api/status/${jobId}`);
+          const d = await res.json();
+
+          progressBar.style.width = `${d.progress || 0}%`;
+          statusText.textContent = d.status === 'failed' ? `FAILED: ${d.error}` : `Step ${d.current_step}/7 (${d.status})`;
+          timerText.textContent = `${(d.elapsed_sec || 0).toFixed(1)}s | ${d.progress || 0}%`;
+          logBox.textContent = (d.logs || []).join('\n');
+          logBox.scrollTop = logBox.scrollHeight;
+
+          document.querySelectorAll('.step-box').forEach((el) => {
+            const s = Number(el.dataset.step);
+            el.classList.remove('active', 'done');
+            if (d.status === 'completed' || s < d.current_step) el.classList.add('done');
+            else if (s === d.current_step && d.status === 'running') el.classList.add('active');
+          });
+
+          if (d.status === 'completed' || d.status === 'failed') {
+            clearInterval(pollTimer);
+            runBtn.disabled = false;
+            if (d.status === 'completed') showResults(jobId, d);
+          }
+        } catch (_) {}
+      }, 1500);
+    }
+
+    function showResults(jobId, d) {
+      resultCard.classList.remove('hidden');
+      const scores = (d.qa && d.qa.scores) || {};
+      const fmtPct = (v) => (typeof v === 'number' ? `${Math.round(v * 100)}%` : 'N/A');
+      document.getElementById('qaOverall').textContent = fmtPct(scores.overall);
+      document.getElementById('qaVoice').textContent = fmtPct(scores.voice_preservation);
+      document.getElementById('qaSync').textContent = fmtPct(scores.av_sync);
+      document.getElementById('qaVis').textContent = fmtPct(scores.visual_quality);
+
+      document.getElementById('origVideo').src = `/api/video/${jobId}/original`;
+      const outUrl = `/api/video/${jobId}/output`;
+      document.getElementById('outVideo').src = outUrl;
+      const dl = document.getElementById('downloadLink');
+      dl.href = outUrl;
+      dl.download = `dubbed_${jobId}_${d.target_lang}.mp4`;
+
+      const tbody = document.getElementById('uttBody');
+      tbody.innerHTML = '';
+      (d.utterances || []).forEach((u) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${Number(u.start_s).toFixed(2)}s - ${Number(u.end_s).toFixed(2)}s</td>
+          <td>${u.speaker_id || 'SPEAKER_00'}</td>
+          <td>${u.effort_label || '-'}</td>
+          <td>${u.source_text || ''}</td>
+          <td>${u.translated_text || ''}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+  </script>
+</body>
+</html>
