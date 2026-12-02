@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-  <a href="#-architecture-overview"><b>📐 Architecture Overview</b></a> &nbsp;&bull;&nbsp;
+  <a href="#-repository-architecture"><b>📐 Repository Architecture</b></a> &nbsp;&bull;&nbsp;
   <a href="#-quick-start-guide"><b>🚀 Quick Start</b></a> &nbsp;&bull;&nbsp;
   <a href="#-subsystem-breakdowns"><b>🗂️ Subsystems</b></a> &nbsp;&bull;&nbsp;
   <a href="#-pipeline-verification--health-status"><b>✅ Pipeline Status</b></a> &nbsp;&bull;&nbsp;
@@ -33,11 +33,11 @@
 **Nativox** is an enterprise-grade AI-powered audiovisual dubbing and synchronization suite designed for high-fidelity cross-lingual video translation. It translates spoken English talking-head videos into natural, culturally fluent Indic speech (**Hindi `hi`** and **Bengali `bn`**) with strict 1:1 timeline duration constraints, background music and acoustic atmosphere preservation, vocal timbre transfer, and high-definition sub-nasal lip synchronization.
 
 The suite is organized around its active and research modules:
-1. **`Full_Pipeline_Babin/` (Flagship Standalone 7-Stage AI Movie Dubbing & Lip-Sync Studio)**: Single-command, 100% standalone studio (`python app.py` / `python pipeline.py`) with Demucs `htdemucs` stem separation, Faster-Whisper ASR + duration-aware Hindi/Bengali translation, XTTS v2 + OpenVoice V2 + Praat PSOLA voice synthesis, shot-safe streaming Wav2Lip + sub-nasal `SelectiveCompositor` + GFPGAN v1.4, and 4-axis QA evaluation.
-2. **`Dubbing_Babin/` (Streamlined Direct Dubbing Studio & Engine)**: Single-command, end-to-end automated dubbing pipeline containing strictly the essential production stages (`[01 Demux -> 02a Whisper -> 02b Demucs Profiling -> Direct Translation -> 06 XTTS v2 Cloned Voice -> 07 Remux]`) with a modern dark-mode SaaS web UI.
-3. **`Dubbing/` (Microservices Orchestration Suite)**: Modular multi-port research pipeline (Stages 00–08) coordinating audio demuxing, faster-whisper transcription, keyword extraction, grammatical SOV reformation, neural TTS synthesis, and lossless remuxing.
-4. **`LipSync_Babin/` (Autonomous Free Dubbing & Neural Lip-Sync Pipeline)**: Zero-API autonomous pipeline featuring Meta HTDemucs vocal stem separation, syllable-budgeted translation, pitch & formant voice cloning (Praat PSOLA / OpenVoice V2), Wav2Lip lip-sync generation, and GFPGAN v1.4 facial micro-texture restoration.
-5. **`Dub_with_LipSync/` & `frontend/`**: Combined dubbing + lip-sync integration module and standalone frontend UI assets.
+1. **[`Full_Pipeline_Babin/`](Full_Pipeline_Babin/README.md) (Flagship Standalone 7-Stage AI Movie Dubbing & Lip-Sync Studio)**: Single-command, 100% standalone studio (`python app.py` / `python pipeline.py`) with Demucs `htdemucs` stem separation, Faster-Whisper ASR + duration-aware Hindi/Bengali translation, XTTS v2 + OpenVoice V2 + Praat PSOLA voice synthesis, shot-safe streaming Wav2Lip + sub-nasal `SelectiveCompositor` + GFPGAN v1.4, and 4-axis QA evaluation.
+2. **[`Dubbing_Babin/`](Dubbing_Babin/README.md) (Streamlined Direct Dubbing Studio & Engine)**: Single-command, end-to-end automated dubbing pipeline containing strictly the essential production stages (`[01 Demux -> 02a Whisper -> 02b Demucs Profiling -> Direct Translation -> 06 XTTS v2 Cloned Voice -> 07 Remux]`) with a modern dark-mode SaaS web UI.
+3. **[`Dubbing/`](Dubbing/README.md) (Microservices Orchestration Suite)**: Modular multi-port research pipeline (Stages 00–08) coordinating audio demuxing, faster-whisper transcription, keyword extraction, grammatical SOV reformation, neural TTS synthesis, and lossless remuxing.
+4. **[`LipSync_Babin/`](LipSync_Babin/README.md) (Autonomous Free Dubbing & Neural Lip-Sync Pipeline)**: Zero-API autonomous pipeline featuring Meta HTDemucs vocal stem separation, syllable-budgeted translation, pitch & formant voice cloning (Praat PSOLA / OpenVoice V2), Wav2Lip lip-sync generation, and GFPGAN v1.4 facial micro-texture restoration.
+5. **[`Dub_with_LipSync/`](Dub_with_LipSync/README.md) & [`frontend/`](frontend/README.md)**: Combined dubbing + lip-sync integration module and standalone frontend UI assets.
 
 ---
 
@@ -99,6 +99,7 @@ Nativox/
 │
 ├── frontend/                         # Standalone Web UI Assets
 ├── tests/                            # Controlled Benchmark & Calibration Test Videos (test1–test26+)
+├── ARCHITECTURE.md                   # Repository-Wide System Architecture
 ├── LICENSE                           # MIT License
 ├── SECURITY.md                       # Security Policy & Vulnerability Reporting
 └── README.md                         # Main Suite Documentation (This File)
