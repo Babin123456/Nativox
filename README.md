@@ -17,9 +17,9 @@
 </p>
 
 <p align="center">
-  <a href="#-repository-architecture"><b>📐 Repository Architecture</b></a> &nbsp;&bull;&nbsp;
+  <a href="#repository-architecture"><b>📐 Repository Architecture</b></a> &nbsp;&bull;&nbsp;
   <a href="#-quick-start-guide"><b>🚀 Quick Start</b></a> &nbsp;&bull;&nbsp;
-  <a href="#-subsystem-breakdowns"><b>🗂️ Subsystems</b></a> &nbsp;&bull;&nbsp;
+  <a href="#subsystem-breakdowns"><b>🗂️ Subsystems</b></a> &nbsp;&bull;&nbsp;
   <a href="#-pipeline-verification--health-status"><b>✅ Pipeline Status</b></a> &nbsp;&bull;&nbsp;
   <a href="#-contributors--academic-credits"><b>👥 Credits</b></a>
 </p>
@@ -40,6 +40,8 @@ The suite is organized around its active and research modules:
 5. **[`Dub_with_LipSync/`](Dub_with_LipSync/README.md) & [`frontend/`](frontend/README.md)**: Combined dubbing + lip-sync integration module and standalone frontend UI assets.
 
 ---
+
+<a id="repository-architecture"></a>
 
 ## 🏛️ Repository Architecture
 
@@ -232,6 +234,8 @@ uvicorn main:app --port 8001 --reload
   - Dynamic Time Warping (DTW) distance metric and optimal lag ($\tau^*$).
 
 ---
+
+<a id="subsystem-breakdowns"></a>
 
 ## 🗂️ Subsystem Breakdowns
 
